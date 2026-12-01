@@ -1,0 +1,72 @@
+# 10 starter NL2SQL test cases verified directly against data/saas_metrics.db
+# Every expected_value was computed via deterministic reference SQL against the seeded database.
+
+- description: "1. Count of currently active accounts"
+  metadata:
+    category: "accounts_status"
+  vars:
+    question: "How many accounts currently have an active status?"
+    expected_value: 26
+
+- description: "2. Count of churned Enterprise accounts"
+  metadata:
+    category: "churned_accounts"
+  vars:
+    question: "How many Enterprise segment accounts have churned?"
+    expected_value: 3
+
+- description: "3. Active USD Monthly Recurring Revenue (MRR)"
+  metadata:
+    category: "multi_currency_mrr"
+  vars:
+    question: "What is the total Monthly Recurring Revenue (MRR) across all active USD subscriptions?"
+    expected_value: 91240.0
+
+- description: "4. Active EUR MRR for EMEA accounts"
+  metadata:
+    category: "multi_table_join_currency"
+  vars:
+    question: "What is the total active EUR Monthly Recurring Revenue (MRR) for currently active accounts in the EMEA region?"
+    expected_value: 23850.0
+
+- description: "5. Net paid invoice revenue for USD invoices (NULL discount handling)"
+  metadata:
+    category: "null_discount_trap"
+  vars:
+    question: "What is the total net revenue (subtotal minus discount, excluding tax) from paid invoices billed in USD? Treat missing (NULL) discounts as zero."
+    expected_value: 561618.5
+
+- description: "6. Total net paid invoice revenue normalized to USD across all currencies"
+  metadata:
+    category: "multi_currency_net_revenue"
+  vars:
+    question: "What is the total net revenue in USD across all currencies from paid invoices (subtotal minus discount, excluding tax, converted using usd_exchange_rate)? Treat NULL discounts as zero."
+    expected_value: 951869.13
+
+- description: "7. Total gross subtotal in USD of refunded and voided invoices"
+  metadata:
+    category: "refunded_voided_invoices"
+  vars:
+    question: "What is the total gross subtotal normalized to USD (subtotal_amount * usd_exchange_rate) across all refunded and void invoices?"
+    expected_value: 228330.0
+
+- description: "8. Count of paid invoices with NULL discount_amount"
+  metadata:
+    category: "null_semantics"
+  vars:
+    question: "How many paid invoices have a NULL discount_amount?"
+    expected_value: 103
+
+- description: "9. Total ai_copilot usage events by currently active accounts"
+  metadata:
+    category: "churned_usage_exclusion"
+  vars:
+    question: "What is the total event_count for the 'ai_copilot' feature across currently active accounts?"
+    expected_value: 54875
+
+- description: "10. Top revenue-generating account by net paid USD revenue"
+  metadata:
+    category: "ranking_multi_currency_net"
+  vars:
+    question: "Which company_name has the highest total net paid invoice revenue normalized to USD (subtotal minus discount, excluding tax, converted using usd_exchange_rate, treating NULL discounts as zero)?"
+    expected_value: "Apex Global Systems"

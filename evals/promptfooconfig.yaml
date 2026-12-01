@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: "Baseline raw-schema NL2SQL evaluation against SaaS metrics SQLite DB"
+
+prompts:
+  - "{{question}}"
+
+providers:
+  - id: file://provider.py
+    label: raw-schema-gemini
+    config:
+      pythonExecutable: ../.venv/Scripts/python.exe
+
+defaultTest:
+  assert:
+    - type: python
+      value: file://assert_sql.py
+
+tests: file://tests.yaml
